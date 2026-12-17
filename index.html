@@ -1,0 +1,563 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>COLOSSO — A máquina pública fala difícil. A gente traduz.</title>
+<meta name="description" content="Robôs abertos de utilidade pública: leem cartas do INSS, vigiam o gasto da prefeitura e calculam o ganho real de quem trabalha em app. Pelo WhatsApp, de graça.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Oswald:wght@400;500;600;700&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --bg:#ffffff;
+    --cream:#f8f6f1;
+    --red:#ce323a;
+    --red-soft:#fca1a6;
+    --ink:#000000;
+    --mut:#666666;
+    --line:#e5e2da;
+    --font-display:'Oswald', 'Arial Narrow', sans-serif;
+    --font-body:'Inter', -apple-system, sans-serif;
+  }
+  *{margin:0;padding:0;box-sizing:border-box}
+  html{scroll-behavior:smooth}
+  body{
+    background:var(--bg);color:var(--ink);
+    font-family:var(--font-body);font-size:18px;line-height:1.75;
+    -webkit-font-smoothing:antialiased;overflow-x:hidden;
+  }
+  ::selection{background:var(--red);color:#fff}
+
+  /* ---------- header ---------- */
+  header{
+    position:fixed;top:0;left:0;right:0;z-index:50;
+    display:flex;justify-content:space-between;align-items:center;
+    padding:22px 5vw;
+    background:rgba(255,255,255,.9);backdrop-filter:blur(8px);
+    border-bottom:1px solid transparent;
+    transition:padding .35s ease, border-color .35s ease;
+  }
+  header.is-scrolled{padding:10px 5vw;border-bottom-color:var(--line)}
+  .logo{font-family:var(--font-display);font-weight:700;font-size:22px;
+        letter-spacing:.14em;text-decoration:none;color:var(--ink)}
+  .logo em{font-style:normal;color:var(--red)}
+  nav{display:flex;gap:34px}
+  nav a{
+    font-size:13px;font-weight:600;letter-spacing:.18em;text-transform:uppercase;
+    color:var(--ink);text-decoration:none;position:relative;
+  }
+  nav a::after{
+    content:"";position:absolute;left:0;bottom:-5px;height:2px;width:0;
+    background:var(--red);transition:width .3s ease;
+  }
+  nav a:hover::after{width:100%}
+  @media (max-width:760px){nav{display:none}}
+  @media (max-width:760px){
+    .hero-title .stroke{-webkit-text-stroke-width:1.2px}
+    section{padding:90px 6vw}
+  }
+
+  /* ---------- contador vertical ---------- */
+  .counter{
+    position:fixed;left:26px;top:50%;transform:translateY(-50%);z-index:40;
+    writing-mode:vertical-rl;font-family:var(--font-display);
+    font-size:13px;font-weight:600;letter-spacing:.35em;color:var(--mut);
+  }
+  .counter b{color:var(--red);font-weight:700}
+  @media (max-width:1100px){.counter{display:none}}
+
+  /* ---------- HERO ---------- */
+  .hero{
+    min-height:100vh;display:flex;flex-direction:column;justify-content:center;
+    padding:0 5vw;position:relative;
+  }
+  .hero-kicker{
+    font-size:13px;font-weight:600;letter-spacing:.3em;text-transform:uppercase;
+    color:var(--red);margin-bottom:28px;
+  }
+  /* título dupla camada: traço vazado + preenchido, parallax entre elas */
+  .hero-title{
+    position:relative;
+    font-family:var(--font-display);font-weight:700;
+    font-size:clamp(52px, 10.5vw, 150px);
+    line-height:1.02;text-transform:uppercase;letter-spacing:-.01em;
+  }
+  .hero-title .layer{display:block}
+  .hero-title .fill{will-change:transform}
+  .hero-title .stroke{
+    position:absolute;inset:0;pointer-events:none;
+    color:transparent;-webkit-text-stroke:2px var(--ink);
+    will-change:transform;
+  }
+  .hero-title .fill .hl{color:var(--red)}
+  .hero-sub{
+    max-width:560px;margin-top:44px;font-size:20px;color:#1a1a1a;
+  }
+  .hero-sub b{font-weight:600}
+  .hero-ctas{margin-top:40px;display:flex;gap:18px;flex-wrap:wrap}
+  .btn{
+    display:inline-flex;align-items:center;gap:12px;
+    font-size:13px;font-weight:600;letter-spacing:.18em;text-transform:uppercase;
+    text-decoration:none;padding:16px 28px;transition:all .3s ease;
+  }
+  .btn-red{border:1px solid var(--red);color:var(--red)}
+  .btn-red:hover{background:var(--red);color:#fff}
+  .btn-red:hover .arr{transform:translateX(5px)}
+  .btn .arr{transition:transform .3s ease}
+  .btn-ghost{color:var(--ink);border:1px solid var(--ink)}
+  .btn-ghost:hover{background:var(--ink);color:#fff}
+  .hero-meta{
+    margin-top:70px;display:flex;gap:48px;flex-wrap:wrap;
+    font-size:13px;letter-spacing:.06em;color:var(--mut);
+  }
+  .hero-meta b{display:block;font-family:var(--font-display);font-size:26px;
+               color:var(--ink);letter-spacing:0;font-weight:600}
+
+  /* ---------- ticker ---------- */
+  .ticker{
+    background:var(--red);color:#fff;overflow:hidden;white-space:nowrap;
+    padding:14px 0;position:relative;z-index:2;
+  }
+  .ticker-track{display:inline-flex;will-change:transform;
+                animation:ticker linear infinite}
+  .ticker span{
+    font-family:var(--font-display);font-weight:600;font-size:15px;
+    letter-spacing:.25em;text-transform:uppercase;padding:0 34px;
+  }
+  .ticker .dot{color:rgba(255,255,255,.55)}
+  @keyframes ticker{to{transform:translateX(-50%)}}
+
+  /* ---------- seções ---------- */
+  section{padding:130px 5vw;position:relative}
+  .sec-cream{background:var(--cream)}
+  .watermark{
+    position:absolute;bottom:2%;right:-1%;z-index:0;pointer-events:none;
+    font-family:var(--font-display);font-weight:700;text-transform:uppercase;
+    font-size:clamp(90px,16vw,240px);line-height:1;
+    color:transparent;-webkit-text-stroke:1px rgba(0,0,0,.07);
+    user-select:none;
+  }
+  .sec-head{position:relative;z-index:1;max-width:1100px}
+  .sec-num{
+    font-family:var(--font-display);font-weight:600;font-size:15px;
+    letter-spacing:.2em;color:var(--red);
+    border-bottom:2px solid var(--red);display:inline-block;padding-bottom:6px;
+    margin-bottom:34px;
+  }
+  h2{
+    font-family:var(--font-display);font-weight:600;
+    font-size:clamp(38px,5.4vw,72px);line-height:1.08;
+    text-transform:uppercase;letter-spacing:-.01em;max-width:900px;
+  }
+  .sec-sub{margin-top:26px;max-width:620px;font-size:19px;color:#1a1a1a}
+
+  /* revelação por linhas (máscara) */
+  .line-parent{display:block;overflow:hidden}
+  .line-child{
+    display:block;transform:translateY(115%);
+    transition:transform 1s cubic-bezier(0,0,.2,1);
+  }
+  .in .line-child{transform:translateY(0)}
+  .in .line-parent:nth-child(2) .line-child{transition-delay:.12s}
+  .in .line-parent:nth-child(3) .line-child{transition-delay:.24s}
+
+  /* entrada por rolagem */
+  .reveal{opacity:0;transform:translateY(34px);
+          transition:opacity 1s cubic-bezier(0,0,.2,1), transform 1s cubic-bezier(0,0,.2,1)}
+  .in.reveal, .in .reveal{opacity:1;transform:none}
+
+  /* ---------- problema: situações ---------- */
+  .sits{margin-top:80px;display:grid;gap:0;max-width:1100px;position:relative;z-index:1}
+  .sit{
+    display:grid;grid-template-columns:90px 1fr;gap:26px;align-items:start;
+    padding:38px 0;border-top:1px solid var(--line);
+  }
+  .sit:last-child{border-bottom:1px solid var(--line)}
+  .sit-q{
+    font-family:var(--font-display);font-weight:600;font-size:22px;color:var(--red);
+    line-height:1.2;
+  }
+  .sit h3{
+    font-family:var(--font-display);font-weight:600;font-size:clamp(22px,2.6vw,30px);
+    text-transform:none;letter-spacing:0;line-height:1.25;
+  }
+  .sit p{margin-top:10px;color:var(--mut);font-size:17px;max-width:640px}
+
+  /* ---------- projetos ---------- */
+  .projs{margin-top:90px;position:relative;z-index:1}
+  .proj{
+    display:grid;grid-template-columns:1fr;gap:8px;
+    padding:52px 0;border-top:1px solid var(--line);
+    text-decoration:none;color:inherit;position:relative;
+  }
+  @media (min-width:900px){
+    .proj{grid-template-columns:23% 1fr 30%;gap:4%;align-items:start}
+  }
+  .proj-idx{
+    font-family:var(--font-display);font-weight:700;
+    font-size:clamp(44px,4.5vw,64px);line-height:1;color:transparent;
+    -webkit-text-stroke:1.5px var(--ink);transition:color .35s ease;
+  }
+  .proj:hover .proj-idx{color:var(--red);-webkit-text-stroke-color:var(--red)}
+  .proj h3{
+    font-family:var(--font-display);font-weight:600;
+    font-size:clamp(30px,3.6vw,46px);text-transform:uppercase;line-height:1.05;
+  }
+  .proj .tag{
+    font-size:12px;font-weight:600;letter-spacing:.22em;text-transform:uppercase;
+    color:var(--red);margin-bottom:12px;display:block;
+  }
+  .proj p{color:var(--mut);font-size:17px;margin-top:14px;max-width:520px}
+  .proj-side{font-size:15px;color:var(--mut);border-left:2px solid var(--red);padding-left:20px}
+  .proj-side b{color:var(--ink);font-weight:600;display:block;margin-bottom:6px}
+  .proj .go{
+    margin-top:22px;font-size:13px;font-weight:600;letter-spacing:.18em;
+    text-transform:uppercase;color:var(--red);
+  }
+  .proj .go .arr{display:inline-block;transition:transform .3s ease}
+  .proj:hover .go .arr{transform:translateX(6px)}
+
+  /* ---------- fluxo ---------- */
+  .fluxo{margin-top:80px;display:grid;gap:0;max-width:1100px;position:relative;z-index:1}
+  @media (min-width:900px){.fluxo{grid-template-columns:1fr 1fr 1fr;gap:44px}}
+  .etapa{padding:34px 0;border-top:2px solid var(--ink)}
+  .etapa .n{
+    font-family:var(--font-display);font-weight:700;font-size:15px;color:var(--red);
+    letter-spacing:.2em;
+  }
+  .etapa h3{
+    font-family:var(--font-display);font-weight:600;font-size:26px;
+    text-transform:uppercase;margin:12px 0 12px;
+  }
+  .etapa p{color:var(--mut);font-size:16px}
+
+  /* ---------- regras ---------- */
+  .regras{margin-top:70px;max-width:1100px;position:relative;z-index:1}
+  .regra{
+    padding:30px 0;border-top:1px solid var(--line);
+    display:grid;grid-template-columns:1fr;gap:6px;
+  }
+  @media (min-width:900px){.regra{grid-template-columns:35% 1fr;gap:5%}}
+  .regra h3{font-family:var(--font-display);font-weight:600;font-size:22px;
+            text-transform:uppercase;letter-spacing:.02em}
+  .regra p{color:var(--mut);font-size:16px}
+
+  /* ---------- CTA final ---------- */
+  .final{
+    background:var(--ink);color:#fff;text-align:left;
+  }
+  .final .watermark{-webkit-text-stroke-color:rgba(255,255,255,.08)}
+  .final h2{color:#fff}
+  .final h2 .hl{color:var(--red-soft)}
+  .final .sec-sub{color:#b8b8b8}
+  .final .btn-red{border-color:var(--red-soft);color:var(--red-soft)}
+  .final .btn-red:hover{background:var(--red);border-color:var(--red);color:#fff}
+  .final .btn-ghost{border-color:#fff;color:#fff}
+  .final .btn-ghost:hover{background:#fff;color:var(--ink)}
+
+  footer{
+    padding:44px 5vw;display:flex;justify-content:space-between;gap:20px;
+    flex-wrap:wrap;font-size:14px;color:var(--mut);border-top:1px solid var(--line);
+  }
+  footer a{color:var(--ink);text-decoration:none;border-bottom:1px dotted var(--ink)}
+  footer a:hover{color:var(--red);border-color:var(--red)}
+
+  @media (prefers-reduced-motion:reduce){
+    *{animation:none!important;transition:none!important}
+    .line-child{transform:none}
+    .reveal{opacity:1;transform:none}
+  }
+</style>
+</head>
+<body>
+
+<div class="counter" id="counter"><b>01</b> / 05</div>
+
+<header id="header">
+  <a class="logo" href="#topo">COLOSSO<em>.</em></a>
+  <nav>
+    <a href="#problema">O problema</a>
+    <a href="#projetos">Os robôs</a>
+    <a href="#como">Como funciona</a>
+    <a href="#regras">Regras da casa</a>
+  </nav>
+</header>
+
+<!-- HERO -->
+<section class="hero" id="topo" data-sec="01">
+  <p class="hero-kicker reveal">Tecnologia aberta · feita no Brasil · de graça</p>
+  <h1 class="hero-title" aria-label="A máquina pública fala difícil. A gente traduz.">
+    <span class="layer fill" id="t-fill">A máquina pública fala difícil. <span class="hl">A&nbsp;gente traduz.</span></span>
+    <span class="layer stroke" id="t-stroke" aria-hidden="true">A máquina pública fala difícil. A&nbsp;gente traduz.</span>
+  </h1>
+  <p class="hero-sub reveal">
+    <b>COLOSSO</b> é um conjunto de robôs de WhatsApp que leem a letra miúda por
+    você: a carta do INSS que ninguém entende, o gasto da prefeitura que ninguém
+    vigia, o contracheque de app que esconde quanto você ganha de verdade.
+  </p>
+  <div class="hero-ctas reveal">
+    <a class="btn btn-red" href="#projetos">Conhecer os robôs <span class="arr">→</span></a>
+    <a class="btn btn-ghost" href="https://github.com/Spacecoa" target="_blank" rel="noopener">Código no GitHub</a>
+  </div>
+  <div class="hero-meta reveal">
+    <div><b>3</b> robôs prontos</div>
+    <div><b>R$ 0</b> de API — IA roda na sua máquina</div>
+    <div><b>100%</b> código aberto (AGPL)</div>
+  </div>
+</section>
+
+<!-- TICKER -->
+<div class="ticker" aria-hidden="true">
+  <div class="ticker-track" id="ticker">
+    <span>Carta do INSS <i class="dot">●</i></span>
+    <span>Diário oficial <i class="dot">●</i></span>
+    <span>Contracheque <i class="dot">●</i></span>
+    <span>Rescisão <i class="dot">●</i></span>
+    <span>Informação é direito <i class="dot">●</i></span>
+    <span>Dados públicos <i class="dot">●</i></span>
+    <span>Linguagem simples <i class="dot">●</i></span>
+  </div>
+</div>
+
+<!-- PROBLEMA -->
+<section id="problema" data-sec="02">
+  <div class="watermark" aria-hidden="true">Miúda</div>
+  <div class="sec-head">
+    <span class="sec-num reveal">01 — O PROBLEMA</span>
+    <h2 class="split">
+      <span class="line-parent"><span class="line-child">Quem mais precisa do Estado</span></span>
+      <span class="line-parent"><span class="line-child">é quem menos entende</span></span>
+      <span class="line-parent"><span class="line-child">o que ele escreve.</span></span>
+    </h2>
+    <p class="sec-sub reveal">
+      Não é falta de direito. É falta de tradução. O COLOSSO ataca três
+      situações que todo trabalhador conhece:
+    </p>
+  </div>
+  <div class="sits">
+    <div class="sit reveal">
+      <span class="sit-q">?</span>
+      <div>
+        <h3>"O INSS negou meu benefício e eu não entendi uma linha da carta."</h3>
+        <p>A carta vem cheia de artigo de lei. O prazo para contestar correndo. A fila da Defensoria, cheia.</p>
+      </div>
+    </div>
+    <div class="sit reveal">
+      <span class="sit-q">?</span>
+      <div>
+        <h3>"A prefeitura gasta e ninguém fica sabendo de nada."</h3>
+        <p>Está tudo publicado no diário oficial — em juridiquês, espalhado, feito para ninguém ler.</p>
+      </div>
+    </div>
+    <div class="sit reveal">
+      <span class="sit-q">?</span>
+      <div>
+        <h3>"Rodo 12 horas de app e não sei se ganho ou se pago para trabalhar."</h3>
+        <p>O aplicativo mostra o bruto. Gasolina, manutenção e hora parada esperando corrida ninguém desconta.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- PROJETOS -->
+<section class="sec-cream" id="projetos" data-sec="03">
+  <div class="watermark" aria-hidden="true">Robôs</div>
+  <div class="sec-head">
+    <span class="sec-num reveal">02 — OS ROBÔS</span>
+    <h2 class="split">
+      <span class="line-parent"><span class="line-child">Três frentes,</span></span>
+      <span class="line-parent"><span class="line-child">um só WhatsApp.</span></span>
+    </h2>
+    <p class="sec-sub reveal">
+      Cada robô resolve uma dor. Todos seguem a mesma regra: nenhuma resposta
+      sai sem ser conferida na lei e nos dados oficiais.
+    </p>
+  </div>
+  <div class="projs">
+    <a class="proj reveal" href="https://github.com/Spacecoa/leia-por-mim" target="_blank" rel="noopener">
+      <span class="proj-idx">01</span>
+      <div>
+        <span class="tag">Justiça · Previdência</span>
+        <h3>Leia por Mim</h3>
+        <p>Você manda a foto da carta do INSS. O robô explica em linguagem simples o que foi decidido, qual o prazo e já monta o rascunho do recurso.</p>
+        <span class="go">Ver no GitHub <span class="arr">→</span></span>
+      </div>
+      <div class="proj-side">
+        <b>Para quem</b>
+        Associações de aposentados, sindicatos, coletivos de bairro.
+      </div>
+    </a>
+    <a class="proj reveal" href="https://github.com/Spacecoa/radar-municipal" target="_blank" rel="noopener">
+      <span class="proj-idx">02</span>
+      <div>
+        <span class="tag">Transparência · Controle social</span>
+        <h3>Radar Municipal</h3>
+        <p>Lê o diário oficial da sua cidade todo dia. Quando uma contratação cheira mal, o radar transforma a suspeita em uma pergunta que qualquer cidadão pode fazer à prefeitura.</p>
+        <span class="go">Ver no GitHub <span class="arr">→</span></span>
+      </div>
+      <div class="proj-side">
+        <b>Para quem</b>
+        Observatórios, jornalistas locais, conselhos municipais. Piloto: Paraná.
+      </div>
+    </a>
+    <a class="proj reveal" href="https://github.com/Spacecoa/trabalho-justo" target="_blank" rel="noopener">
+      <span class="proj-idx">03</span>
+      <div>
+        <span class="tag">Trabalho · Aplicativos</span>
+        <h3>Trabalho Justo</h3>
+        <p>Mostra quanto o motorista e o entregador ganham de verdade por hora — descontando tudo — e estima quanto a empresa deve na rescisão, com o artigo da lei citado.</p>
+        <span class="go">Ver no GitHub <span class="arr">→</span></span>
+      </div>
+      <div class="proj-side">
+        <b>Para quem</b>
+        Sindicatos e movimentos de trabalhadores de aplicativo.
+      </div>
+    </a>
+  </div>
+</section>
+
+<!-- COMO FUNCIONA -->
+<section id="como" data-sec="04">
+  <div class="watermark" aria-hidden="true">Fluxo</div>
+  <div class="sec-head">
+    <span class="sec-num reveal">03 — COMO FUNCIONA</span>
+    <h2 class="split">
+      <span class="line-parent"><span class="line-child">Receber. Entender. Agir.</span></span>
+    </h2>
+  </div>
+  <div class="fluxo">
+    <div class="etapa reveal">
+      <span class="n">PASSO 1</span>
+      <h3>Receber</h3>
+      <p>A pessoa manda foto, PDF ou áudio no WhatsApp — o aplicativo que ela já usa. Nada de cadastro, nada de aplicativo novo.</p>
+    </div>
+    <div class="etapa reveal">
+      <span class="n">PASSO 2</span>
+      <h3>Entender</h3>
+      <p>A IA roda na máquina do coletivo — não na nuvem estrangeira. Antes de responder, cada citação é conferida contra a lei oficial. Não conferiu? Um humano revisa.</p>
+    </div>
+    <div class="etapa reveal">
+      <span class="n">PASSO 3</span>
+      <h3>Agir</h3>
+      <p>A resposta vem em linguagem simples, com o prazo e o próximo passo: o recurso pronto, a pergunta para a prefeitura, a conta real na mão.</p>
+    </div>
+  </div>
+</section>
+
+<!-- REGRAS -->
+<section class="sec-cream" id="regras" data-sec="05">
+  <div class="watermark" aria-hidden="true">Regras</div>
+  <div class="sec-head">
+    <span class="sec-num reveal">04 — REGRAS DA CASA</span>
+    <h2 class="split">
+      <span class="line-parent"><span class="line-child">Confiança não se pede.</span></span>
+      <span class="line-parent"><span class="line-child">Se prova.</span></span>
+    </h2>
+  </div>
+  <div class="regras">
+    <div class="regra reveal">
+      <h3>Tripla verificação</h3>
+      <p>Base de leis com impressão digital (hash), resposta gerada só com trechos oficiais, checagem final de cada citação. Se algo não confere, a resposta não sai.</p>
+    </div>
+    <div class="regra reveal">
+      <h3>Privacidade por desenho</h3>
+      <p>O robô pede sua autorização antes de ler qualquer documento. A foto é apagada depois da leitura. E você manda: MEUS DADOS mostra o que é guardado, APAGAR apaga tudo.</p>
+    </div>
+    <div class="regra reveal">
+      <h3>Soberania</h3>
+      <p>Modelos de IA abertos rodando na máquina de quem opera. Nenhum dado sai do país, nenhuma mensalidade para big tech.</p>
+    </div>
+    <div class="regra reveal">
+      <h3>Código aberto</h3>
+      <p>Licença AGPL-3.0: qualquer coletivo pode copiar, instalar e melhorar. Só não pode fechar o que é de todo mundo.</p>
+    </div>
+  </div>
+</section>
+
+<!-- CTA FINAL -->
+<section class="final" data-sec="05">
+  <div class="watermark" aria-hidden="true">Bora</div>
+  <div class="sec-head">
+    <span class="sec-num reveal" style="color:var(--red-soft);border-color:var(--red-soft)">05 — COMEÇAR</span>
+    <h2 class="split">
+      <span class="line-parent"><span class="line-child">Qualquer coletivo pode</span></span>
+      <span class="line-parent"><span class="line-child">rodar isso <span class="hl">na sua cidade.</span></span></span>
+    </h2>
+    <p class="sec-sub reveal">
+      O passo a passo de instalação está escrito em linguagem simples em cada
+      repositório. Comece pelo Leia por Mim — é o mais completo.
+    </p>
+  </div>
+  <div class="hero-ctas reveal">
+    <a class="btn btn-red" href="https://github.com/Spacecoa/leia-por-mim" target="_blank" rel="noopener">Instalar o Leia por Mim <span class="arr">→</span></a>
+    <a class="btn btn-ghost" href="https://github.com/Spacecoa" target="_blank" rel="noopener">Todos os repositórios</a>
+  </div>
+</section>
+
+<footer>
+  <span>COLOSSO — ecossistema aberto de utilidade pública · Brasil · AGPL-3.0</span>
+  <span><a href="https://github.com/Spacecoa" target="_blank" rel="noopener">github.com/Spacecoa</a></span>
+</footer>
+
+<script>
+(function(){
+  var reduced = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+
+  /* ticker: duplica o conteúdo para loop perfeito e ajusta a velocidade */
+  var track = document.getElementById('ticker');
+  track.innerHTML += track.innerHTML;
+  if(!reduced){
+    var w = track.scrollWidth / 2;
+    track.style.animationDuration = (w / 80) + 's';
+  }
+
+  /* revelação ao rolar: IntersectionObserver adiciona .in */
+  var io = new IntersectionObserver(function(entries){
+    entries.forEach(function(e){
+      if(e.isIntersecting){
+        e.target.classList.add('in');
+        io.unobserve(e.target);
+      }
+    });
+  }, {rootMargin:'0px 0px -5% 0px', threshold:0});
+  document.querySelectorAll('section, .reveal').forEach(function(el){ io.observe(el); });
+
+  /* header que encolhe ao rolar */
+  var header = document.getElementById('header');
+  /* parallax do título: camada vazada e camada cheia andam em ritmos diferentes */
+  var stroke = document.getElementById('t-stroke');
+  var fill = document.getElementById('t-fill');
+  var counter = document.getElementById('counter');
+  var sections = document.querySelectorAll('[data-sec]');
+
+  function onScroll(){
+    var y = window.scrollY;
+    header.classList.toggle('is-scrolled', y > 40);
+    if(!reduced && y < window.innerHeight){
+      var off = window.innerWidth < 760 ? 4 : 9;
+      stroke.style.transform = 'translate3d(' + off + 'px,' + (y * 0.28 - off) + 'px,0)';
+      fill.style.transform   = 'translate3d(0,' + (y * 0.10) + 'px,0)';
+      stroke.style.opacity = Math.max(0, 1 - y / (window.innerHeight * 0.8));
+    }
+    /* contador vertical acompanha a seção */
+    var current = '01';
+    sections.forEach(function(s){
+      if(s.getBoundingClientRect().top < window.innerHeight * 0.5){
+        current = s.getAttribute('data-sec');
+      }
+    });
+    counter.innerHTML = '<b>' + current + '</b> / 05';
+  }
+  var ticking = false;
+  window.addEventListener('scroll', function(){
+    if(!ticking){
+      requestAnimationFrame(function(){ onScroll(); ticking = false; });
+      ticking = true;
+    }
+  }, {passive:true});
+  onScroll();
+})();
+</script>
+</body>
+</html>
