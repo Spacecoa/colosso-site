@@ -218,6 +218,31 @@
   .proj .go .arr{display:inline-block;transition:transform .3s ease}
   .proj:hover .go .arr{transform:translateX(6px)}
 
+  /* ---------- fluxo ---------- */
+  .fluxo{margin-top:80px;display:grid;gap:0;max-width:1100px;position:relative;z-index:1}
+  @media (min-width:900px){.fluxo{grid-template-columns:1fr 1fr 1fr;gap:44px}}
+  .etapa{padding:34px 0;border-top:2px solid var(--ink)}
+  .etapa .n{
+    font-family:var(--font-display);font-weight:700;font-size:15px;color:var(--red);
+    letter-spacing:.2em;
+  }
+  .etapa h3{
+    font-family:var(--font-display);font-weight:600;font-size:26px;
+    text-transform:uppercase;margin:12px 0 12px;
+  }
+  .etapa p{color:var(--mut);font-size:16px}
+
+  /* ---------- regras ---------- */
+  .regras{margin-top:70px;max-width:1100px;position:relative;z-index:1}
+  .regra{
+    padding:30px 0;border-top:1px solid var(--line);
+    display:grid;grid-template-columns:1fr;gap:6px;
+  }
+  @media (min-width:900px){.regra{grid-template-columns:35% 1fr;gap:5%}}
+  .regra h3{font-family:var(--font-display);font-weight:600;font-size:22px;
+            text-transform:uppercase;letter-spacing:.02em}
+  .regra p{color:var(--mut);font-size:16px}
+
   /* ---------- fale com um robô ---------- */
   .bots{
     margin-top:70px;display:grid;gap:16px;max-width:1100px;
@@ -255,6 +280,71 @@
   .btn-zap:hover{background:#a8282f;border-color:#a8282f;color:#fff}
   .falar-nota{font-size:14px;color:var(--mut);max-width:420px}
 
+  /* ---------- demos: conversas simuladas ---------- */
+  .demos{margin-top:80px;display:grid;gap:56px;max-width:1200px;position:relative;z-index:1}
+  @media (min-width:1100px){.demos{grid-template-columns:1fr 1fr 1fr;gap:28px;align-items:start}}
+  .demo{display:flex;flex-direction:column;gap:16px}
+  .demo-label{
+    font-size:12px;font-weight:600;letter-spacing:.24em;text-transform:uppercase;
+    color:var(--red);display:flex;align-items:center;gap:10px;
+  }
+  .demo-label::before{content:"";width:26px;height:2px;background:var(--red)}
+  .demo-nome{
+    font-family:var(--font-display);font-weight:600;font-size:26px;
+    text-transform:uppercase;line-height:1.1;
+  }
+  .fone{
+    border:2px solid var(--ink);background:var(--bg);
+    display:flex;flex-direction:column;
+  }
+  .fone-top{
+    display:flex;align-items:center;gap:12px;padding:13px 16px;
+    background:var(--ink);color:#fff;
+  }
+  .fone-dot{
+    width:34px;height:34px;border-radius:50%;background:var(--red);
+    display:flex;align-items:center;justify-content:center;flex:none;
+    font-family:var(--font-display);font-weight:700;font-size:14px;color:#fff;
+  }
+  .fone-top b{
+    font-family:var(--font-display);font-weight:600;font-size:15px;
+    letter-spacing:.06em;text-transform:uppercase;display:block;line-height:1.2;
+  }
+  .fone-top small{font-size:11px;color:#b8b8b8;display:block}
+  .fone-sim{
+    margin-left:auto;flex:none;font-size:9px;font-weight:600;
+    letter-spacing:.16em;text-transform:uppercase;line-height:1.5;text-align:center;
+    color:var(--red-soft);border:1px solid var(--red-soft);padding:4px 8px;
+  }
+  .chat{
+    flex:1;padding:18px 14px;overflow:hidden;background:var(--cream);
+    display:flex;flex-direction:column;gap:10px;
+  }
+  .msg{
+    max-width:85%;padding:10px 13px;background:#fff;
+    border:1px solid var(--line);align-self:flex-start;
+    font-size:13.5px;line-height:1.55;
+    opacity:0;transform:translateY(16px);
+    transition:opacity .55s cubic-bezier(0,0,.2,1), transform .55s cubic-bezier(0,0,.2,1);
+  }
+  .msg.eu{align-self:flex-end;background:var(--red);color:#fff;border-color:var(--red)}
+  .msg .hora{display:block;font-size:10px;opacity:.55;margin-top:5px;text-align:right}
+  .msg-doc{display:flex;align-items:center;gap:10px}
+  .msg-doc svg{flex:none}
+  .msg-doc span{font-size:13px;font-weight:500;line-height:1.35}
+  .demo.in .msg{opacity:1;transform:none}
+  .demo.in .msg:nth-child(1){transition-delay:.15s}
+  .demo.in .msg:nth-child(2){transition-delay:.75s}
+  .demo.in .msg:nth-child(3){transition-delay:1.35s}
+  .demo.in .msg:nth-child(4){transition-delay:1.95s}
+  .demo.in .msg:nth-child(5){transition-delay:2.55s}
+  .demo.in .msg:nth-child(6){transition-delay:3.15s}
+  .fone-foot{
+    padding:9px 16px;border-top:1px solid var(--line);
+    font-size:11px;letter-spacing:.08em;text-transform:uppercase;color:var(--mut);
+  }
+  .demos-nota{margin-top:44px;font-size:14px;color:var(--mut);max-width:560px}
+
   /* ---------- CTA final ---------- */
   .final{
     background:var(--ink);color:#fff;text-align:left;
@@ -279,18 +369,20 @@
     *{animation:none!important;transition:none!important}
     .line-child{transform:none}
     .reveal{opacity:1;transform:none}
+    .msg{opacity:1;transform:none}
   }
 </style>
 </head>
 <body>
 
-<div class="counter" id="counter"><b>01</b> / 06</div>
+<div class="counter" id="counter"><b>01</b> / 08</div>
 
 <header id="header">
   <a class="logo" href="#topo">COLOSSO<em>.</em></a>
   <nav>
     <a href="#problema">O problema</a>
     <a href="#projetos">Os robôs</a>
+    <a href="#exemplos">Na prática</a>
     <a href="#falar">Falar com um robô</a>
     <a href="#como">Como funciona</a>
     <a href="#regras">Regras da casa</a>
@@ -430,11 +522,159 @@
   </div>
 </section>
 
+<!-- VEJA NA PRÁTICA: CONVERSAS SIMULADAS -->
+<section id="exemplos" data-sec="04">
+  <div class="watermark" aria-hidden="true">Prática</div>
+  <div class="sec-head">
+    <span class="sec-num reveal">03 — VEJA NA PRÁTICA</span>
+    <h2 class="split">
+      <span class="line-parent"><span class="line-child">Como é a conversa,</span></span>
+      <span class="line-parent"><span class="line-child">mensagem por mensagem.</span></span>
+    </h2>
+    <p class="sec-sub reveal">
+      Três exemplos simulados de conversa — um para cada robô. Nada aqui é
+      enviado ou gravado: é só para você ver como funciona antes de usar.
+    </p>
+  </div>
+  <div class="demos">
+    <div class="demo reveal">
+      <span class="demo-label">Exemplo 01 · Justiça</span>
+      <h3 class="demo-nome">Leia por Mim</h3>
+      <div class="fone">
+        <div class="fone-top">
+          <span class="fone-dot" aria-hidden="true">L</span>
+          <div><b>Leia por Mim</b><small>robô de cartas do INSS</small></div>
+          <span class="fone-sim">Exemplo<br>simulado</span>
+        </div>
+        <div class="chat">
+          <div class="msg eu">
+            <span class="msg-doc">
+              <svg width="26" height="30" viewBox="0 0 26 30" fill="none" aria-hidden="true">
+                <rect x="1" y="1" width="24" height="28" stroke="#fff" stroke-width="2"/>
+                <line x1="6" y1="9" x2="20" y2="9" stroke="#fff" stroke-width="2"/>
+                <line x1="6" y1="15" x2="20" y2="15" stroke="#fff" stroke-width="2"/>
+                <line x1="6" y1="21" x2="15" y2="21" stroke="#fff" stroke-width="2"/>
+              </svg>
+              <span>Foto da carta do INSS que chegou hoje</span>
+            </span>
+            <span class="hora">10:02</span>
+          </div>
+          <div class="msg">
+            Antes de ler o documento, preciso da sua autorização. Seus dados
+            ficam guardados com segurança e você pode apagar quando quiser.
+            Responda <b>SIM, AUTORIZO</b> para continuar.
+            <span class="hora">10:02</span>
+          </div>
+          <div class="msg eu">SIM, AUTORIZO<span class="hora">10:03</span></div>
+          <div class="msg">
+            Li sua carta. O INSS <b>negou</b> o benefício dizendo que faltam
+            11 meses de contribuição (art. 25, Lei 8.213/91). Você tem
+            <b>30 dias</b> para recorrer. Quer que eu monte o rascunho do recurso?
+            <span class="hora">10:04</span>
+          </div>
+          <div class="msg eu">quero<span class="hora">10:04</span></div>
+          <div class="msg">
+            Recurso pronto — conferido contra a lei oficial. E lembre: responda
+            <b>MEUS DADOS</b> para ver o que guardo de você, ou <b>APAGAR</b>
+            para apagar tudo.
+            <span class="hora">10:05</span>
+          </div>
+        </div>
+        <div class="fone-foot">Conversa de exemplo · nada é enviado</div>
+      </div>
+    </div>
+
+    <div class="demo reveal">
+      <span class="demo-label">Exemplo 02 · Transparência</span>
+      <h3 class="demo-nome">Radar Municipal</h3>
+      <div class="fone">
+        <div class="fone-top">
+          <span class="fone-dot" aria-hidden="true">R</span>
+          <div><b>Radar Municipal</b><small>vigia do diário oficial</small></div>
+          <span class="fone-sim">Exemplo<br>simulado</span>
+        </div>
+        <div class="chat">
+          <div class="msg">
+            <b>ALERTA — Rio Bonito do Iguaçu.</b> A prefeitura contratou
+            R$ 89.900,00 de material de escritório sem licitação. O limite
+            anual para comprar assim, em 2026, é R$ 65.492,11.
+            <span class="hora">07:30</span>
+          </div>
+          <div class="msg eu">isso é errado?<span class="hora">07:41</span></div>
+          <div class="msg">
+            A lei não proíbe, mas o valor passou do limite e merece explicação.
+            Montei uma pergunta pronta pela Lei de Acesso à Informação
+            (Lei 12.527/11). Quer receber?
+            <span class="hora">07:41</span>
+          </div>
+          <div class="msg eu">manda<span class="hora">07:42</span></div>
+          <div class="msg">
+            Aqui está: <i>"Qual a justificativa para a dispensa de licitação
+            nº 14/2026, de R$ 89.900,00?"</i> Envie no portal da transparência
+            da prefeitura. A resposta é um direito seu — a lei dá 20 dias.
+            <span class="hora">07:42</span>
+          </div>
+          <div class="msg">
+            O radar só usa dados públicos e nunca cita pessoas físicas — só
+            empresas e órgãos. Para sair dos alertas, responda <b>APAGAR</b>.
+            <span class="hora">07:42</span>
+          </div>
+        </div>
+        <div class="fone-foot">Conversa de exemplo · nada é enviado</div>
+      </div>
+    </div>
+
+    <div class="demo reveal">
+      <span class="demo-label">Exemplo 03 · Trabalho</span>
+      <h3 class="demo-nome">Trabalho Justo</h3>
+      <div class="fone">
+        <div class="fone-top">
+          <span class="fone-dot" aria-hidden="true">T</span>
+          <div><b>Trabalho Justo</b><small>conta real de quem roda em app</small></div>
+          <span class="fone-sim">Exemplo<br>simulado</span>
+        </div>
+        <div class="chat">
+          <div class="msg eu">
+            hoje fiz 150 reais no app, rodei 80 km e fiquei 12 horas ligado
+            <span class="hora">22:15</span>
+          </div>
+          <div class="msg">
+            Conta real: R$ 150 − R$ 32 de gasolina − R$ 12 de manutenção =
+            <b>R$ 106</b>. Dividido por 12 horas: <b>R$ 8,83 por hora</b>.
+            <span class="hora">22:15</span>
+          </div>
+          <div class="msg">
+            Para comparar: o salário mínimo de 2026 paga R$ 7,37 por hora.
+            Você ficou um pouco acima — mas sem férias, 13º nem INSS.
+            <span class="hora">22:15</span>
+          </div>
+          <div class="msg eu">e se o app me desligar do nada?<span class="hora">22:16</span></div>
+          <div class="msg">
+            Estimativa para 2 anos de app: rescisão em torno de <b>R$ 6.800</b>
+            (aviso, férias, 13º e FGTS). Guarde os prints das corridas — são prova.
+            <span class="hora">22:16</span>
+          </div>
+          <div class="msg">
+            As contas são feitas na hora e esquecidas — nada fica guardado.
+            Responda <b>MEUS DADOS</b> ou <b>APAGAR</b> quando quiser conferir.
+            <span class="hora">22:16</span>
+          </div>
+        </div>
+        <div class="fone-foot">Conversa de exemplo · nada é enviado</div>
+      </div>
+    </div>
+  </div>
+  <p class="demos-nota reveal">
+    As conversas acima são simulações com valores e nomes fictícios. No robô de
+    verdade, cada número sai da lei e dos dados oficiais — conferido antes de responder.
+  </p>
+</section>
+
 <!-- FALE COM UM ROBÔ -->
-<section id="falar" data-sec="04">
+<section id="falar" data-sec="05">
   <div class="watermark" aria-hidden="true">Fale</div>
   <div class="sec-head">
-    <span class="sec-num reveal">03 — FALE COM UM ROBÔ</span>
+    <span class="sec-num reveal">04 — FALE COM UM ROBÔ</span>
     <h2 class="split">
       <span class="line-parent"><span class="line-child">Escolha quem te ajuda.</span></span>
       <span class="line-parent"><span class="line-child">A conversa é no WhatsApp.</span></span>
@@ -470,10 +710,10 @@
 </section>
 
 <!-- COMO FUNCIONA -->
-<section id="como" data-sec="05">
+<section id="como" data-sec="06">
   <div class="watermark" aria-hidden="true">Fluxo</div>
   <div class="sec-head">
-    <span class="sec-num reveal">04 — COMO FUNCIONA</span>
+    <span class="sec-num reveal">05 — COMO FUNCIONA</span>
     <h2 class="split">
       <span class="line-parent"><span class="line-child">Receber. Entender. Agir.</span></span>
     </h2>
@@ -498,10 +738,10 @@
 </section>
 
 <!-- REGRAS -->
-<section class="sec-cream" id="regras" data-sec="06">
+<section class="sec-cream" id="regras" data-sec="07">
   <div class="watermark" aria-hidden="true">Regras</div>
   <div class="sec-head">
-    <span class="sec-num reveal">05 — REGRAS DA CASA</span>
+    <span class="sec-num reveal">06 — REGRAS DA CASA</span>
     <h2 class="split">
       <span class="line-parent"><span class="line-child">Confiança não se pede.</span></span>
       <span class="line-parent"><span class="line-child">Se prova.</span></span>
@@ -528,10 +768,10 @@
 </section>
 
 <!-- CTA FINAL -->
-<section class="final" data-sec="06">
+<section class="final" data-sec="08">
   <div class="watermark" aria-hidden="true">Bora</div>
   <div class="sec-head">
-    <span class="sec-num reveal" style="color:var(--red-soft);border-color:var(--red-soft)">06 — COMEÇAR</span>
+    <span class="sec-num reveal" style="color:var(--red-soft);border-color:var(--red-soft)">07 — COMEÇAR</span>
     <h2 class="split">
       <span class="line-parent"><span class="line-child">Qualquer coletivo pode</span></span>
       <span class="line-parent"><span class="line-child">rodar isso <span class="hl">na sua cidade.</span></span></span>
@@ -573,7 +813,7 @@
       }
     });
   }, {rootMargin:'0px 0px -5% 0px', threshold:0});
-  document.querySelectorAll('section, .reveal').forEach(function(el){ io.observe(el); });
+  document.querySelectorAll('section, .reveal, .demo').forEach(function(el){ io.observe(el); });
 
   /* ---------- fale com um robô ---------- */
   /* CONFIGURAÇÃO DO PILOTO: preencher `numero` com o WhatsApp de cada robô
@@ -632,7 +872,7 @@
         current = s.getAttribute('data-sec');
       }
     });
-    counter.innerHTML = '<b>' + current + '</b> / 06';
+    counter.innerHTML = '<b>' + current + '</b> / 08';
   }
   var ticking = false;
   window.addEventListener('scroll', function(){
