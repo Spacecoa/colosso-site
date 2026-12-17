@@ -218,30 +218,42 @@
   .proj .go .arr{display:inline-block;transition:transform .3s ease}
   .proj:hover .go .arr{transform:translateX(6px)}
 
-  /* ---------- fluxo ---------- */
-  .fluxo{margin-top:80px;display:grid;gap:0;max-width:1100px;position:relative;z-index:1}
-  @media (min-width:900px){.fluxo{grid-template-columns:1fr 1fr 1fr;gap:44px}}
-  .etapa{padding:34px 0;border-top:2px solid var(--ink)}
-  .etapa .n{
-    font-family:var(--font-display);font-weight:700;font-size:15px;color:var(--red);
-    letter-spacing:.2em;
+  /* ---------- fale com um robô ---------- */
+  .bots{
+    margin-top:70px;display:grid;gap:16px;max-width:1100px;
+    position:relative;z-index:1;
   }
-  .etapa h3{
-    font-family:var(--font-display);font-weight:600;font-size:26px;
-    text-transform:uppercase;margin:12px 0 12px;
+  @media (min-width:900px){.bots{grid-template-columns:1fr 1fr 1fr}}
+  .bot-opt{
+    display:grid;grid-template-columns:auto 1fr;gap:6px 20px;align-items:center;
+    text-align:left;cursor:pointer;background:var(--bg);
+    border:1px solid var(--line);padding:28px 26px;
+    font-family:inherit;color:inherit;
+    transition:border-color .3s ease, background .3s ease, transform .3s ease;
   }
-  .etapa p{color:var(--mut);font-size:16px}
-
-  /* ---------- regras ---------- */
-  .regras{margin-top:70px;max-width:1100px;position:relative;z-index:1}
-  .regra{
-    padding:30px 0;border-top:1px solid var(--line);
-    display:grid;grid-template-columns:1fr;gap:6px;
+  .bot-opt:hover{border-color:var(--ink);transform:translateY(-3px)}
+  .bot-opt .bot-num{
+    grid-row:span 2;
+    font-family:var(--font-display);font-weight:700;font-size:40px;line-height:1;
+    color:transparent;-webkit-text-stroke:1.5px var(--mut);
+    transition:color .3s ease, -webkit-text-stroke-color .3s ease;
   }
-  @media (min-width:900px){.regra{grid-template-columns:35% 1fr;gap:5%}}
-  .regra h3{font-family:var(--font-display);font-weight:600;font-size:22px;
-            text-transform:uppercase;letter-spacing:.02em}
-  .regra p{color:var(--mut);font-size:16px}
+  .bot-opt .bot-nome{
+    font-family:var(--font-display);font-weight:600;font-size:24px;
+    text-transform:uppercase;line-height:1.1;
+  }
+  .bot-opt .bot-desc{font-size:15px;color:var(--mut)}
+  .bot-opt.ativo{
+    border-color:var(--red);background:var(--cream);
+    box-shadow:inset 0 0 0 1px var(--red);
+  }
+  .bot-opt.ativo .bot-num{color:var(--red);-webkit-text-stroke-color:var(--red)}
+  .bot-opt:focus-visible{outline:2px solid var(--red);outline-offset:3px}
+  .falar-acao{margin-top:44px;display:flex;align-items:center;gap:26px;
+              flex-wrap:wrap;position:relative;z-index:1}
+  .btn-zap{background:var(--red);color:#fff;border:1px solid var(--red)}
+  .btn-zap:hover{background:#a8282f;border-color:#a8282f;color:#fff}
+  .falar-nota{font-size:14px;color:var(--mut);max-width:420px}
 
   /* ---------- CTA final ---------- */
   .final{
@@ -272,13 +284,14 @@
 </head>
 <body>
 
-<div class="counter" id="counter"><b>01</b> / 05</div>
+<div class="counter" id="counter"><b>01</b> / 06</div>
 
 <header id="header">
   <a class="logo" href="#topo">COLOSSO<em>.</em></a>
   <nav>
     <a href="#problema">O problema</a>
     <a href="#projetos">Os robôs</a>
+    <a href="#falar">Falar com um robô</a>
     <a href="#como">Como funciona</a>
     <a href="#regras">Regras da casa</a>
   </nav>
@@ -417,11 +430,50 @@
   </div>
 </section>
 
+<!-- FALE COM UM ROBÔ -->
+<section id="falar" data-sec="04">
+  <div class="watermark" aria-hidden="true">Fale</div>
+  <div class="sec-head">
+    <span class="sec-num reveal">03 — FALE COM UM ROBÔ</span>
+    <h2 class="split">
+      <span class="line-parent"><span class="line-child">Escolha quem te ajuda.</span></span>
+      <span class="line-parent"><span class="line-child">A conversa é no WhatsApp.</span></span>
+    </h2>
+    <p class="sec-sub reveal">
+      Toque no robô que resolve o seu problema e depois no botão — o WhatsApp
+      abre com a mensagem já pronta. Sem cadastro, sem aplicativo novo.
+    </p>
+  </div>
+  <div class="bots" role="radiogroup" aria-label="Escolha o robô">
+    <button class="bot-opt reveal" type="button" role="radio" aria-checked="false" data-bot="leia">
+      <span class="bot-num" aria-hidden="true">01</span>
+      <span class="bot-nome">Leia por Mim</span>
+      <span class="bot-desc">Explica sua carta do INSS e monta o recurso</span>
+    </button>
+    <button class="bot-opt reveal" type="button" role="radio" aria-checked="false" data-bot="radar">
+      <span class="bot-num" aria-hidden="true">02</span>
+      <span class="bot-nome">Radar Municipal</span>
+      <span class="bot-desc">Alertas do gasto da sua prefeitura</span>
+    </button>
+    <button class="bot-opt reveal" type="button" role="radio" aria-checked="false" data-bot="trabalho">
+      <span class="bot-num" aria-hidden="true">03</span>
+      <span class="bot-nome">Trabalho Justo</span>
+      <span class="bot-desc">Seu ganho real no app e sua rescisão</span>
+    </button>
+  </div>
+  <div class="falar-acao reveal">
+    <a class="btn btn-zap" id="btn-zap" href="https://github.com/Spacecoa" target="_blank" rel="noopener">
+      Abrir conversa no WhatsApp <span class="arr">→</span>
+    </a>
+    <p class="falar-nota" id="falar-nota">Primeiro escolha um robô acima.</p>
+  </div>
+</section>
+
 <!-- COMO FUNCIONA -->
-<section id="como" data-sec="04">
+<section id="como" data-sec="05">
   <div class="watermark" aria-hidden="true">Fluxo</div>
   <div class="sec-head">
-    <span class="sec-num reveal">03 — COMO FUNCIONA</span>
+    <span class="sec-num reveal">04 — COMO FUNCIONA</span>
     <h2 class="split">
       <span class="line-parent"><span class="line-child">Receber. Entender. Agir.</span></span>
     </h2>
@@ -446,10 +498,10 @@
 </section>
 
 <!-- REGRAS -->
-<section class="sec-cream" id="regras" data-sec="05">
+<section class="sec-cream" id="regras" data-sec="06">
   <div class="watermark" aria-hidden="true">Regras</div>
   <div class="sec-head">
-    <span class="sec-num reveal">04 — REGRAS DA CASA</span>
+    <span class="sec-num reveal">05 — REGRAS DA CASA</span>
     <h2 class="split">
       <span class="line-parent"><span class="line-child">Confiança não se pede.</span></span>
       <span class="line-parent"><span class="line-child">Se prova.</span></span>
@@ -476,10 +528,10 @@
 </section>
 
 <!-- CTA FINAL -->
-<section class="final" data-sec="05">
+<section class="final" data-sec="06">
   <div class="watermark" aria-hidden="true">Bora</div>
   <div class="sec-head">
-    <span class="sec-num reveal" style="color:var(--red-soft);border-color:var(--red-soft)">05 — COMEÇAR</span>
+    <span class="sec-num reveal" style="color:var(--red-soft);border-color:var(--red-soft)">06 — COMEÇAR</span>
     <h2 class="split">
       <span class="line-parent"><span class="line-child">Qualquer coletivo pode</span></span>
       <span class="line-parent"><span class="line-child">rodar isso <span class="hl">na sua cidade.</span></span></span>
@@ -523,6 +575,39 @@
   }, {rootMargin:'0px 0px -5% 0px', threshold:0});
   document.querySelectorAll('section, .reveal').forEach(function(el){ io.observe(el); });
 
+  /* ---------- fale com um robô ---------- */
+  /* CONFIGURAÇÃO DO PILOTO: preencher `numero` com o WhatsApp de cada robô
+     (DDD + número, só dígitos, ex.: '5541999999999'). Enquanto o número
+     estiver vazio, o botão aponta para o repositório do robô no GitHub. */
+  var BOTS = {
+    leia:     { nome: 'Leia por Mim',    numero: '', repo: 'leia-por-mim',
+                msg: 'Olá! Recebi uma carta do INSS e quero entender o que ela diz.' },
+    radar:    { nome: 'Radar Municipal', numero: '', repo: 'radar-municipal',
+                msg: 'Olá! Quero receber os alertas dos gastos da minha prefeitura.' },
+    trabalho: { nome: 'Trabalho Justo',  numero: '', repo: 'trabalho-justo',
+                msg: 'Olá! Quero calcular quanto eu ganho de verdade no aplicativo.' }
+  };
+  var btnZap = document.getElementById('btn-zap');
+  var nota = document.getElementById('falar-nota');
+  document.querySelectorAll('.bot-opt').forEach(function(b){
+    b.addEventListener('click', function(){
+      document.querySelectorAll('.bot-opt').forEach(function(o){
+        o.classList.remove('ativo'); o.setAttribute('aria-checked','false');
+      });
+      b.classList.add('ativo'); b.setAttribute('aria-checked','true');
+      var cfg = BOTS[b.getAttribute('data-bot')];
+      if(cfg.numero){
+        btnZap.href = 'https://wa.me/' + cfg.numero + '?text=' + encodeURIComponent(cfg.msg);
+        btnZap.innerHTML = 'Falar com o ' + cfg.nome + ' <span class="arr">→</span>';
+        nota.textContent = 'O WhatsApp abre com a mensagem pronta — é só enviar.';
+      } else {
+        btnZap.href = 'https://github.com/Spacecoa/' + cfg.repo;
+        btnZap.innerHTML = 'Ver o ' + cfg.nome + ' no GitHub <span class="arr">→</span>';
+        nota.textContent = 'O número do piloto entra em breve. O código já está aberto no GitHub.';
+      }
+    });
+  });
+
   /* header que encolhe ao rolar */
   var header = document.getElementById('header');
   /* parallax do título: camada vazada e camada cheia andam em ritmos diferentes */
@@ -547,7 +632,7 @@
         current = s.getAttribute('data-sec');
       }
     });
-    counter.innerHTML = '<b>' + current + '</b> / 05';
+    counter.innerHTML = '<b>' + current + '</b> / 06';
   }
   var ticking = false;
   window.addEventListener('scroll', function(){
