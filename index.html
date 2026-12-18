@@ -282,7 +282,7 @@
 
   /* ---------- demos: conversas simuladas ---------- */
   .demos{margin-top:80px;display:grid;gap:56px;max-width:1200px;position:relative;z-index:1}
-  @media (min-width:1100px){.demos{grid-template-columns:1fr 1fr 1fr;gap:28px;align-items:start}}
+  @media (min-width:1100px){.demos{grid-template-columns:1fr 1fr;gap:28px;align-items:start}}
   .demo{display:flex;flex-direction:column;gap:16px}
   .demo-label{
     font-size:12px;font-weight:600;letter-spacing:.24em;text-transform:uppercase;
@@ -407,7 +407,7 @@
     <a class="btn btn-ghost" href="https://github.com/Spacecoa" target="_blank" rel="noopener">Código no GitHub</a>
   </div>
   <div class="hero-meta reveal">
-    <div><b>3</b> robôs prontos</div>
+    <div><b>4</b> robôs prontos</div>
     <div><b>R$ 0</b> de API — IA roda na sua máquina</div>
     <div><b>100%</b> código aberto (AGPL)</div>
   </div>
@@ -472,7 +472,7 @@
   <div class="sec-head">
     <span class="sec-num reveal">02 — OS ROBÔS</span>
     <h2 class="split">
-      <span class="line-parent"><span class="line-child">Três frentes,</span></span>
+      <span class="line-parent"><span class="line-child">Quatro frentes,</span></span>
       <span class="line-parent"><span class="line-child">um só WhatsApp.</span></span>
     </h2>
     <p class="sec-sub reveal">
@@ -520,6 +520,19 @@
         Sindicatos e movimentos de trabalhadores de aplicativo.
       </div>
     </a>
+    <a class="proj reveal" href="https://github.com/Spacecoa/campo-digno" target="_blank" rel="noopener">
+      <span class="proj-idx">04</span>
+      <div>
+        <span class="tag">Previdência · Campo</span>
+        <h3>Campo Digno</h3>
+        <p>Diz se quem trabalha na roça já pode se aposentar — pela regra rural e pela híbrida, que soma campo e cidade —, ensina a provar o tempo de lavoura e verifica o seguro-defeso do pescador.</p>
+        <span class="go">Ver no GitHub <span class="arr">→</span></span>
+      </div>
+      <div class="proj-side">
+        <b>Para quem</b>
+        Sindicatos rurais, colônias de pescadores, assentamentos e comunidades quilombolas.
+      </div>
+    </a>
   </div>
 </section>
 
@@ -533,7 +546,7 @@
       <span class="line-parent"><span class="line-child">mensagem por mensagem.</span></span>
     </h2>
     <p class="sec-sub reveal">
-      Três exemplos simulados de conversa — um para cada robô. Nada aqui é
+      Quatro exemplos simulados de conversa — um para cada robô. Nada aqui é
       enviado ou gravado: é só para você ver como funciona antes de usar.
     </p>
   </div>
@@ -673,6 +686,51 @@
         <div class="fone-foot">Conversa de exemplo · nada é enviado</div>
       </div>
     </div>
+
+    <div class="demo reveal">
+      <span class="demo-label">Exemplo 04 · Campo</span>
+      <h3 class="demo-nome">Campo Digno</h3>
+      <div class="fone">
+        <div class="fone-top">
+          <span class="fone-dot" aria-hidden="true">C</span>
+          <div><b>Campo Digno</b><small>robô de quem trabalha na roça</small></div>
+          <span class="fone-sim">Exemplo<br>simulado</span>
+        </div>
+        <div class="chat">
+          <div class="msg eu">
+            rural idade 55, sexo F, meses 190
+            <span class="hora">09:12</span>
+          </div>
+          <div class="msg">
+            <b>Aposentadoria rural:</b> pelos seus dados, você JÁ PODE pedir!
+            55 anos + 15 anos de campo bastam. O valor é de 1 salário mínimo
+            (R$ 1.621 em 2026).
+            <span class="hora">09:12</span>
+          </div>
+          <div class="msg">
+            <b>Aposentadoria híbrida</b> (campo + cidade): ainda não fecha —
+            faltam 7 anos de idade. Mas pela rural você não precisa esperar.
+            <span class="hora">09:12</span>
+          </div>
+          <div class="msg eu">mas eu não tenho carteira, como provo?<span class="hora">09:14</span></div>
+          <div class="msg">
+            Junte: notas de venda da produção, bloco de produtor, documento da
+            terra (INCRA, CCIR, ITR), certidões com profissão "lavrador",
+            registro no sindicato rural. Documento <b>da época</b> vale mais —
+            testemunha sozinha não basta. E papel em nome do marido ou de quem
+            divide a lavoura com você também serve.
+            <span class="hora">09:14</span>
+          </div>
+          <div class="msg">
+            Para pedir: aplicativo Meu INSS ou ligue <b>135</b> (grátis).
+            Isto é orientação, não aconselhamento jurídico. Responda
+            <b>MEUS DADOS</b> ou <b>APAGAR</b> quando quiser.
+            <span class="hora">09:15</span>
+          </div>
+        </div>
+        <div class="fone-foot">Conversa de exemplo · nada é enviado</div>
+      </div>
+    </div>
   </div>
   <p class="demos-nota reveal">
     As conversas acima são simulações com valores e nomes fictícios. No robô de
@@ -709,6 +767,11 @@
       <span class="bot-num" aria-hidden="true">03</span>
       <span class="bot-nome">Trabalho Justo</span>
       <span class="bot-desc">Seu ganho real no app e sua rescisão</span>
+    </button>
+    <button class="bot-opt reveal" type="button" role="radio" aria-checked="false" data-bot="campo">
+      <span class="bot-num" aria-hidden="true">04</span>
+      <span class="bot-nome">Campo Digno</span>
+      <span class="bot-desc">Aposentadoria rural, provas e seguro-defeso</span>
     </button>
   </div>
   <div class="falar-acao reveal">
@@ -835,7 +898,9 @@
     radar:    { nome: 'Radar Municipal', numero: '', repo: 'radar-municipal',
                 msg: 'Olá! Quero receber os alertas dos gastos da minha prefeitura.' },
     trabalho: { nome: 'Trabalho Justo',  numero: '', repo: 'trabalho-justo',
-                msg: 'Olá! Quero calcular quanto eu ganho de verdade no aplicativo.' }
+                msg: 'Olá! Quero calcular quanto eu ganho de verdade no aplicativo.' },
+    campo:    { nome: 'Campo Digno',     numero: '', repo: 'campo-digno',
+                msg: 'Olá! Quero saber se já posso pedir a aposentadoria rural.' }
   };
   var btnZap = document.getElementById('btn-zap');
   var nota = document.getElementById('falar-nota');
